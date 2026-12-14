@@ -2,9 +2,10 @@ package pl.olafcio.javava.compiler;
 
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.TypeReference;
-import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.*;
 import pl.olafcio.javava.compiler.parts.CXAnnotations;
 import pl.olafcio.javava.compiler.parts.CXMember;
+import pl.olafcio.javava.compiler.parts.util.CXPOJO;
 import pl.olafcio.javava.compiler.parts.CXTypeUses;
 import pl.olafcio.javava.parser.document.Document;
 import pl.olafcio.javava.parser.token.Element;
@@ -18,7 +19,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class Compiler implements ICompiler, CXAnnotations, CXTypeUses, CXMember {
+public class Compiler implements ICompiler, CXAnnotations, CXTypeUses, CXMember, CXPOJO {
     protected final Document parsed;
     protected final String filename;
 
@@ -66,6 +67,14 @@ public class Compiler implements ICompiler, CXAnnotations, CXTypeUses, CXMember 
             // Body
             for (var member : parsed.getType().members())
                 compileMember(member, this);
+
+            // Synthetics Record
+            if (parsed.getType() instanceof Element.Record) {
+                generateTupleConstructor(this, recordComponents);
+
+                //TODO Replace POJO generation with invokedynamics.
+                generatePOJO(this, recordComponents);
+            }
         }};
     }
 

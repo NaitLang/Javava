@@ -62,7 +62,6 @@ public interface PXClass extends IParser, PXKeyword, PXVisibility, PXGenerics, P
 
         require(new LexerToken.Operator(Op.LCURLY));
 
-        //TODO Body
         var subclasses = new ArrayList<Element>();
         var members = new ArrayList<ClassMember>();
 
