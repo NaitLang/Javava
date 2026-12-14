@@ -1,0 +1,3 @@
+@interface bc {
+    String id();
+}
