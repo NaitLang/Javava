@@ -14,7 +14,9 @@ import pl.olafcio.javava.parser.token.type.UniqueType;
 import pl.olafcio.javava.parser.token.typeuse.TypeUse;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Compiler implements ICompiler, CXAnnotations, CXTypeUses, CXMember {
     protected final Document parsed;
@@ -40,8 +42,11 @@ public class Compiler implements ICompiler, CXAnnotations, CXTypeUses, CXMember 
 
     public ClassNode run() {
         return new ClassNode(Opcodes.ASM9) {{
-            name = String.join("/", parsed.getPackage()) + "/" + parsed.getType().name();
-            superName = String.join("/", ((UniqueType) parsed.getType()._extends().orElseGet(() -> new TypeUse(new UniqueType("java.lang.Object".split("\\.")), List.of(), new Annotations())).getValue()).name());
+            name = makeNodeName1(parsed.getPackage()) + parsed.getType().name();
+            superName = String.join("/", ((UniqueType) parsed.getType()._extends()
+                                                                   .orElseGet(() -> new TypeUse(new UniqueType("java.lang.Object".split("\\.")), List.of(), new Annotations()))
+                                                                   .getValue())
+                                .name());
             access = makeOpcodes(parsed.getType());
             version = 69;
             interfaces = compileTypeUses(parsed.getType()._implements(), TypeReference.CLASS_EXTENDS, 1,
@@ -62,6 +67,12 @@ public class Compiler implements ICompiler, CXAnnotations, CXTypeUses, CXMember 
             for (var member : parsed.getType().members())
                 compileMember(member, this);
         }};
+    }
+
+    public String makeNodeName1(String[] pkg) {
+        return Arrays.stream(pkg)
+                     .map(s -> s + "/")
+                     .collect(Collectors.joining());
     }
 
     public int makeOpcodes(Element element) {
