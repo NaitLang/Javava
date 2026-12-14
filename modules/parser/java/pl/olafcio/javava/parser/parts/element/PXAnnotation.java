@@ -51,7 +51,7 @@ public interface PXAnnotation extends IParser, PXKeyword, PXVisibility, PXGeneri
 
     default void handleAnnotationBody(ArrayList<Element> subclasses, ArrayList<AnnotationMember> members) {
         handleMembers(subclasses, members,
-                     false, true);
+                     false, true, false);
     }
 
     Element handleElement(Annotations annotations);

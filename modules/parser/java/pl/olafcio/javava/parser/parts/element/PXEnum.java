@@ -64,7 +64,7 @@ public interface PXEnum extends IParser, PXKeyword, PXVisibility, PXGenerics, PX
             return;
 
         handleMembers(subclasses, members,
-                      true, false);
+                      true, false, true);
     }
 
     default boolean handleEnumConstants(List<EnumMember> members) {

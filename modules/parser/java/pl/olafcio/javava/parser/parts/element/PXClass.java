@@ -67,7 +67,7 @@ public interface PXClass extends IParser, PXKeyword, PXVisibility, PXGenerics, P
         var members = new ArrayList<ClassMember>();
 
         handleMembers(subclasses, members,
-                      true, false);
+                      true, false, true);
 
         return new Element.Class(visibility,
                                  name, _extends, _implements, _permits,
