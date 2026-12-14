@@ -3,7 +3,6 @@ plugins {
 }
 
 group = 'pl.olafcio'
-version = '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
