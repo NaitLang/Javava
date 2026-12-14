@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-class ArgParser {
+public class ArgParser {
     private final HashMap<String, Object> args
             = new HashMap<>();
 
