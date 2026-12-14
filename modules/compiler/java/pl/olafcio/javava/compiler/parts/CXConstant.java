@@ -3,6 +3,7 @@ package pl.olafcio.javava.compiler.parts;
 import org.jetbrains.annotations.NotNullByDefault;
 import org.objectweb.asm.Type;
 import pl.olafcio.javava.compiler.ICompiler;
+import pl.olafcio.javava.parser.token.annotation.constant.*;
 
 import java.util.List;
 

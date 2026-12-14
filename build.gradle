@@ -43,16 +43,14 @@ for (var set : sourceSets) {
     if (set != sourceSets.main && set != sourceSets.test) {
         set.java      { srcDirs = ["modules/${set.name}/java"]      }
         set.resources { srcDirs = ["modules/${set.name}/resources"] }
-    }
 
-    if (set != sourceSets.test) {
         set.compileClasspath += sourceSets.main.compileClasspath
         set.runtimeClasspath += sourceSets.main.runtimeClasspath
     }
 }
 
 for (var set : sourceSets) {
-    if (set != sourceSets.test) {
+    if (set != sourceSets.main && set != sourceSets.test) {
         sourceSets.main.compileClasspath += set.output
         sourceSets.main.runtimeClasspath += set.output
     }
