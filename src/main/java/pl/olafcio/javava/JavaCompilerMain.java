@@ -15,10 +15,14 @@ import java.nio.file.attribute.BasicFileAttributes;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-public final class JavaCompilerMain {
-    private JavaCompilerMain() {}
+public class JavaCompilerMain {
+    protected JavaCompilerMain() {}
 
     public static void main(String[] args) {
+        new JavaCompilerMain().run(args);
+    }
+
+    public final void run(String[] args) {
         if (args.length == 0) {
             help();
             return;
@@ -35,7 +39,7 @@ public final class JavaCompilerMain {
         var noFatal = argparser.newSwitch("-nofatal");
         var noJDK = argparser.newSwitch("-nojdk");
 
-        argparser.newCommand("-help", JavaCompilerMain::help);
+        argparser.newCommand("-help", this::help);
         argparser.run(args);
 
         var charset = (charsetArg.get() == null)
@@ -100,7 +104,7 @@ public final class JavaCompilerMain {
         }
     }
 
-    private static void handleFile(Path workspace, Path path, Charset charset, Classpath<?> classpath, Path output) {
+    protected void handleFile(Path workspace, Path path, Charset charset, Classpath<?> classpath, Path output) {
         final String content;
         try {
             content = Files.readString(path, charset);
@@ -134,7 +138,7 @@ public final class JavaCompilerMain {
         }
     }
 
-    private static void handleDirectory(Path path, Path workspace, Charset charset, AtomicBoolean noFatal, Classpath<?> classpath, Path output) {
+    protected void handleDirectory(Path path, Path workspace, Charset charset, AtomicBoolean noFatal, Classpath<?> classpath, Path output) {
         try {
             Files.walkFileTree(path, new FileVisitor<>() {
                 @Override
@@ -144,7 +148,7 @@ public final class JavaCompilerMain {
 
                 @Override
                 public @NotNull FileVisitResult visitFile(Path file, @NotNull BasicFileAttributes attrs) throws IOException {
-                    if (file.getFileName().toString().endsWith(".nait")) {
+                    if (shouldCompile(file)) {
                         handleFile(workspace, file, charset, classpath, output);
                     }
 
@@ -184,7 +188,11 @@ public final class JavaCompilerMain {
         }
     }
 
-    private static void help() {
+    protected boolean shouldCompile(Path file) {
+        return file.getFileName().toString().endsWith(".java");
+    }
+
+    protected void help() {
         System.out.println("""
                            help:
                            

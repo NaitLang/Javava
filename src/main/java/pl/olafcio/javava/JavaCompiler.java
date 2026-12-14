@@ -78,7 +78,7 @@ public class JavaCompiler {
     }
 
     /**
-     * @param text input nait file
+     * @param text input file to compile
      * @param filename filename for errors
      * @param output output directory
      * @return slash-split package
@@ -103,7 +103,7 @@ public class JavaCompiler {
     }
 
     /**
-     * @param text input nait file
+     * @param text input file to compile
      * @param output output directory
      * @return slash-split package
      */
@@ -347,6 +347,6 @@ public class JavaCompiler {
     }
 
     protected Path getPathOfClass(String name) {
-        return workspace.resolve(name + ".nait");
+        return workspace.resolve(name + ".java");
     }
 }
