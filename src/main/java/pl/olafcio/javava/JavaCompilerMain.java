@@ -119,16 +119,7 @@ public class JavaCompilerMain {
         }
 
         try {
-            new JavaCompiler(workspace, classpath) {
-                @Override
-                protected CompilationError findClass_exc(String className) {
-                    //noinspection RedundantStringFormatCall
-                    System.out.println("error: failed to find class '%s' (required by import)".formatted(className));
-                    System.exit(2);
-
-                    return null;
-                }
-            }.compileTo(content, path.toAbsolutePath().toString(), output);
+            createCompiler(workspace, classpath).compileTo(content, path.toAbsolutePath().toString(), output);
         } catch (IOException e) {
             e.printStackTrace();
 
@@ -136,6 +127,19 @@ public class JavaCompilerMain {
             System.out.println("error: failed to write into '%s'".formatted(output.toAbsolutePath()));
             System.exit(3);
         }
+    }
+
+    protected JavaCompiler createCompiler(Path workspace, Classpath<?> classpath) {
+        return new JavaCompiler(workspace, classpath) {
+            @Override
+            protected CompilationError findClass_exc(String className) {
+                //noinspection RedundantStringFormatCall
+                System.out.println("error: failed to find class '%s' (required by import)".formatted(className));
+                System.exit(2);
+
+                return null;
+            }
+        };
     }
 
     protected void handleDirectory(Path path, Path workspace, Charset charset, AtomicBoolean noFatal, Classpath<?> classpath, Path output) {
