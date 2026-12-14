@@ -79,4 +79,7 @@ java {
 
 jar {
     from(sourceSets.error.output, sourceSets.lexer.output, sourceSets.parser.output, sourceSets.classpath.output, sourceSets.compiler.output)
+    exclude("module-info.class")
+
+    duplicatesStrategy = DuplicatesStrategy.FAIL
 }
