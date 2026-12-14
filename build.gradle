@@ -1,0 +1,80 @@
+plugins {
+    id 'java'
+}
+
+group = 'pl.olafcio'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+sourceSets {
+    error
+
+    lexer {
+        compileClasspath += error.output
+        runtimeClasspath += error.output
+    }
+
+    parser {
+        compileClasspath += error.output
+        runtimeClasspath += error.output
+
+        compileClasspath += lexer.output
+        runtimeClasspath += lexer.output
+    }
+
+    classpath
+
+    compiler {
+        compileClasspath += error.output
+        runtimeClasspath += error.output
+
+        compileClasspath += parser.output
+        runtimeClasspath += parser.output
+
+        compileClasspath += classpath.output
+        runtimeClasspath += classpath.output
+    }
+}
+
+for (var set : sourceSets) {
+    if (set != sourceSets.main && set != sourceSets.test) {
+        set.java      { srcDirs = ["modules/${set.name}/java"]      }
+        set.resources { srcDirs = ["modules/${set.name}/resources"] }
+    }
+
+    if (set != sourceSets.test) {
+        set.compileClasspath += sourceSets.main.compileClasspath
+        set.runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+}
+
+for (var set : sourceSets) {
+    if (set != sourceSets.test) {
+        sourceSets.main.compileClasspath += set.output
+        sourceSets.main.runtimeClasspath += set.output
+    }
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    implementation "org.jetbrains:annotations:26.0.2-1"
+    implementation "org.apache.commons:commons-lang3:3.17.0"
+    implementation "org.ow2.asm:asm:9.8"
+    implementation "org.ow2.asm:asm-tree:9.8"
+}
+
+test {
+    useJUnitPlatform()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}

@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Compile javava" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="pl.olafcio.javava.JavaCompilerMain" />
+    <module name="Javava.main" />
+    <option name="PROGRAM_PARAMETERS" value="-input $ProjectFileDir$\src\main\javava -output $ProjectFileDir$\src\main\resources" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
