@@ -7,10 +7,11 @@ import pl.olafcio.javava.parser.parts.annotation.PXAnnotations;
 import pl.olafcio.javava.parser.parts.element.PXAnnotation;
 import pl.olafcio.javava.parser.parts.element.PXClass;
 import pl.olafcio.javava.parser.parts.element.PXEnum;
+import pl.olafcio.javava.parser.parts.element.PXRecord;
 import pl.olafcio.javava.parser.token.Element;
 import pl.olafcio.javava.parser.token.annotation.Annotations;
 
-public interface PXElements extends IParser, PXAnnotations, PXClass, PXEnum, PXAnnotation {
+public interface PXElements extends IParser, PXAnnotations, PXClass, PXEnum, PXAnnotation, PXRecord {
     default Element handleRootElement(Annotations annotations) {
         return handleElementGracefully(annotations);
     }
@@ -39,6 +40,7 @@ public interface PXElements extends IParser, PXAnnotations, PXClass, PXEnum, PXA
              if ((output = handleClass(annotations)) != null);
         else if ((output = handleEnum(annotations)) != null);
         else if ((output = handleAnnotation(annotations)) != null);
+        else if ((output = handleRecord(annotations)) != null);
         else
             return null;
 
